@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>JuriTech</title>
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    />
+
+    <!-- CSS global -->
+    <link rel="stylesheet" href="./styles.css" />
+
+    <!-- Prefetch das páginas mais prováveis -->
+    <link rel="prefetch" href="./pages/login.html" />
+    <link rel="prefetch" href="./pages/dashboard.html" />
+  </head>
+  <body class="index-page">
+    <div class="splash" role="status" aria-live="polite">
+      <div class="splash-card">
+        <div class="splash-logo">JuriTech</div>
+        <p class="splash-sub" id="splash-msg">Preparando o ambiente…</p>
+
+        <div class="splash-bar" aria-hidden="true">
+          <div class="splash-bar-fill"></div>
+        </div>
+
+        <div class="splash-actions">
+          <a class="btn-ghost" href="./pages/login.html">Ir para o Login</a>
+          <a class="btn-secondary" href="./pages/dashboard.html">Abrir Dashboard</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tema + roteamento -->
+    <script type="module">
+      import { Session, Config } from "./js/core/core.js";
+      try { Config.applyTheme?.(); } catch (e) { /* ignora, segue padrão */ }
+
+      const user = (() => { try { return Session.getLoggedUser?.(); } catch { return null; } })();
+      const msg  = document.getElementById("splash-msg");
+      if (user && user?.nome) {
+        msg.textContent = `Bem-vindo(a), ${user.nome}. Redirecionando…`;
+      } else {
+        msg.textContent = "Não autenticado. Indo para o login…";
+      }
+
+      // atraso só para UX do splash (sente "vida")
+      const target = user ? "./pages/dashboard.html" : "./pages/login.html";
+      setTimeout(() => { location.replace(target); }, 700);
+    </script>
+
+    <noscript>
+      <style>
+        .splash-actions { display: grid !important; }
+      </style>
+      <div style="text-align:center; margin-top:12px; color:#e9eaff;">
+        O JavaScript está desabilitado. Use os botões acima para continuar.
+      </div>
+    </noscript>
+  </body>
+</html>

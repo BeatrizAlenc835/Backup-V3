@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Configurações • JuriTech</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body class="config-page">
+    <div class="app-shell">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="logo">JuriTech</div>
+
+        <nav class="menu">
+          <a href="./dashboard.html">Home</a>
+          <a href="./clientes.html">Clientes</a>
+          <a href="./casos.html">Casos</a>
+          <a href="./documentos.html">Documentos</a>
+          <a href="./funcionarios.html">Funcionários</a>
+          <a href="./suporte.html">Suporte</a>
+          <a class="active" href="./configuracoes.html">Configurações</a>
+        </nav>
+
+        <div class="actions">
+          <input id="global-search" type="search" placeholder="Buscar no app..." />
+          <button id="logout-top" class="btn-ghost">Sair</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Hero -->
+        <section class="hero hero-compact">
+          <div class="hero-text">
+            <h1>Configurações</h1>
+            <p>Personalize o tema, ajuste o contato de suporte e faça backup/restauração dos dados locais.</p>
+          </div>
+        </section>
+
+        <!-- Preferências gerais -->
+        <section class="row">
+          <h2>Preferências</h2>
+
+          <div class="grid-3 card-like cfg-card">
+            <label class="field">
+              <span class="input-label">Cor de destaque</span>
+              <input id="cfg-color" class="color-input" type="color" value="#7c3aed" />
+            </label>
+
+            <label class="field">
+              <span class="input-label">Contato de suporte</span>
+              <input id="cfg-suporte" placeholder="suporte@juritech.com" />
+            </label>
+
+            <div class="field end">
+              <button id="cfg-save" class="btn-main">Salvar</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Backup / Restauração -->
+        <section class="row">
+          <h2>Backup & Restauração</h2>
+
+          <div class="card-like">
+            <div class="bk-toolbar">
+              <button id="bk-export" class="btn-small">Exportar backup</button>
+
+              <!-- O seu JS escuta o input#bk-import -->
+              <label class="btn-file">
+                <input id="bk-import" type="file" accept=".json,application/json" />
+                Importar backup (.json)
+              </label>
+            </div>
+
+            <p id="bk-hint" class="muted" style="margin-top:8px"></p>
+          </div>
+        </section>
+
+        <!-- Zona de risco (somente admin) -->
+        <section class="section danger" id="danger-zone">
+          <h2>Zona de risco</h2>
+          <p>Apaga <strong>todos</strong> os dados locais do app (não há desfazer).</p>
+          <div class="row">
+            <button id="wipe-all" class="btn-ghost">Limpar todos os dados</button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span id="welcome"></span>
+      </footer>
+    </div>
+
+    <!-- Tema + lógica -->
+    <script type="module">
+      import { Config } from "../js/core/core.js";
+      Config.applyTheme?.();
+    </script>
+    <script type="module" src="../js/pages/configuracoes.js"></script>
+    <script type="module" src="../js/core/logout.js"></script>
+  </body>
+</html>

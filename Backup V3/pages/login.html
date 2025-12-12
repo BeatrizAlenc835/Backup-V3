@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Login • JuriTech</title>
+
+    <!-- Fonte -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"
+    />
+
+    <!-- CSS global (volta 1 nível, pois estamos em /pages) -->
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <!--
+      DICA: se quiser uma imagem no painel esquerdo,
+      crie /assets/login/hero1.jpg e adicione abaixo:
+      style="--login-hero:url('../assets/login/hero1.jpg')"
+    -->
+    <div class="auth-split">
+      <!-- Painel de destaque: imagem + recados/avisos -->
+      <aside class="promo-panel">
+        <div class="promo-content">
+          <div class="promo-brand">JuriTech</div>
+
+          <h2 class="promo-title">Gestão jurídica moderna</h2>
+          <p class="promo-sub">
+            Centralize <strong>casos</strong>, <strong>clientes</strong> e <strong>documentos</strong> com
+            segurança, performance e clareza.
+          </p>
+
+          <ul class="promo-bullets">
+            <li>Fluxo simples e orientado ao time</li>
+            <li>Pesquisa rápida e filtros inteligentes</li>
+            <li>Registro padronizado de atividades</li>
+          </ul>
+
+          <section class="announcements">
+            <h3>Recados</h3>
+            <ul id="ann-list" class="ann-list">
+              <!-- Será preenchido pelo script abaixo -->
+            </ul>
+          </section>
+        </div>
+      </aside>
+
+      <!-- Painel de autenticação -->
+      <main class="auth-pane">
+        <div class="auth-card card">
+          <header class="card-head">
+            <h1 class="brand">JuriTech</h1>
+            <h2 class="card-title">Entrar</h2>
+            <p class="card-sub">Acesse sua conta para continuar</p>
+          </header>
+
+          <label for="login-email" class="input-label">E-mail</label>
+          <input
+            id="login-email"
+            type="email"
+            placeholder="seu@email.com"
+            autocomplete="username"
+          />
+
+          <label for="login-password" class="input-label">Senha</label>
+          <div class="pw-field">
+            <input
+              id="login-password"
+              type="password"
+              placeholder="Sua senha"
+              autocomplete="current-password"
+            />
+            <button class="pw-toggle" type="button" aria-label="Mostrar/ocultar senha">👁</button>
+          </div>
+
+          <button class="btn-main" id="login-btn" type="button">Entrar</button>
+
+          <div class="links">
+            <a href="./cadastro.html">Criar Conta</a>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Tema -->
+    <script type="module">
+      import { Config } from "../js/core/core.js";
+      Config.applyTheme?.(); // mantém sua cor --accent
+    </script>
+
+    <!-- Lógica de login (SEU arquivo) -->
+    <script type="module" src="../js/pages/login.js"></script>
+    <script type="module" src="../js/core/logout.js"></script>
+
+    <!-- UX extra (não altera suas classes de domínio) -->
+    <script>
+      // Mostrar/ocultar senha
+      (function () {
+        const input = document.getElementById('login-password');
+        const btn = document.querySelector('.pw-toggle');
+        if (input && btn) {
+          btn.addEventListener('click', () => {
+            const isPwd = input.type === 'password';
+            input.type = isPwd ? 'text' : 'password';
+            btn.setAttribute('aria-label', isPwd ? 'Ocultar senha' : 'Mostrar senha');
+          });
+        }
+      })();
+
+      // Recados/Avisos (substitua pelo que quiser)
+      (function () {
+        const recados = [
+          { data: 'Hoje', texto: 'Janela de manutenção às 22h (ambiente de teste).' },
+          { data: 'Novo', texto: 'Cadastro de clientes: validação de CNPJ melhorada.' },
+          { data: 'Dica', texto: 'Use filtros de casos para achar processos mais rápido.' }
+        ];
+        const ul = document.getElementById('ann-list');
+        if (!ul) return;
+        recados.forEach((r) => {
+          const li = document.createElement('li');
+          li.className = 'ann-item';
+          li.innerHTML = `<time>${r.data}</time><p>${r.texto}</p>`;
+          ul.appendChild(li);
+        });
+      })();
+    </script>
+  </body>
+</html>

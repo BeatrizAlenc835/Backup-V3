@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Clientes • JuriTech</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body class="clientes-page">
+    <div class="app-shell">
+      <!-- Topbar (igual ao Dashboard) -->
+      <header class="topbar">
+        <div class="logo">JuriTech</div>
+
+        <nav class="menu">
+          <a href="./dashboard.html">Home</a>
+          <a class="active" href="./clientes.html">Clientes</a>
+          <a href="./casos.html">Casos</a>
+          <a href="./documentos.html">Documentos</a>
+          <a href="./suporte.html">Suporte</a>
+        </nav>
+
+        <div class="actions">
+          <input id="global-search" type="search" placeholder="Buscar no app..." />
+          <button id="logout-top" class="btn-ghost">Sair</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Cabeçalho da página -->
+        <section class="hero hero-compact">
+          <div class="hero-text">
+            <h1>Clientes</h1>
+            <p>Cadastre e mantenha sua base organizada. Use a busca e exporte em CSV quando precisar.</p>
+          </div>
+        </section>
+
+        <!-- Cadastro rápido -->
+        <section class="row">
+          <h2>Cadastro rápido</h2>
+
+          <div class="grid-4">
+            <input id="cli-nome" placeholder="Nome completo" />
+            <input id="cli-cpf" placeholder="CPF/CNPJ" inputmode="numeric" />
+            <input id="cli-email" placeholder="E-mail" type="email" />
+            <input id="cli-celular" placeholder="Celular" inputmode="tel" />
+          </div>
+
+          <div class="row row-actions">
+            <button id="cli-btn" class="btn-main">Cadastrar Cliente</button>
+            <button id="cli-cancel" class="btn-sec" style="display:none">Cancelar</button>
+          </div>
+        </section>
+
+        <!-- Lista / ações -->
+        <section class="row">
+          <div class="section-head">
+            <h2>Lista de clientes</h2>
+
+            <!-- toolbar alinhada à direita, mantendo os mesmos IDs -->
+            <div class="toolbar">
+              <input id="cli-search" placeholder="🔍 Buscar cliente..." />
+              <button id="cli-export" class="btn-small">Exportar CSV</button>
+            </div>
+          </div>
+
+          <!-- tabela “card” -->
+          <div id="cli-table" class="table-container card-like"></div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span id="welcome"></span>
+      </footer>
+    </div>
+
+    <!-- Tema + lógica -->
+    <script type="module">
+      import { Config } from "../js/core/core.js";
+      Config.applyTheme?.();
+    </script>
+    <script type="module" src="../js/pages/clientes.js"></script>
+    <script type="module" src="../js/core/logout.js"></script>
+  </body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Cadastro • JuriTech</title>
+
+    <!-- Fonte -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"
+    />
+
+    <!-- CSS global (volta 1 nível, pois estamos em /pages) -->
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <!-- Para usar imagem no painel esquerdo, adicione:
+         <div class="auth-split" style="--login-hero:url('../assets/login/hero1.jpg')"> -->
+    <div class="auth-split">
+      <!-- Painel esquerdo: benefício/recados -->
+      <aside class="promo-panel">
+        <div class="promo-content">
+          <div class="promo-brand">JuriTech</div>
+
+          <h2 class="promo-title">Crie sua conta</h2>
+          <p class="promo-sub">
+            Tenha uma experiência <strong>unificada</strong> para gerenciar
+            <strong>clientes</strong>, <strong>casos</strong> e <strong>documentos</strong>.
+          </p>
+
+          <ul class="promo-bullets">
+            <li>Cadastro simples e seguro</li>
+            <li>Validações de CPF/Celular em tempo real</li>
+            <li>Pronto para integrar ao restante do sistema</li>
+          </ul>
+
+          <section class="announcements">
+            <h3>Dicas</h3>
+            <ul class="ann-list">
+              <li class="ann-item">
+                <time>CPF</time><p>Digite apenas números — a máscara formata pra você.</p>
+              </li>
+              <li class="ann-item">
+                <time>Senha</time><p>Use no mínimo 6 caracteres.</p>
+              </li>
+              <li class="ann-item">
+                <time>Ajuda</time><p>Problemas? Volte ao login e fale com o suporte.</p>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </aside>
+
+      <!-- Painel direito: formulário de cadastro -->
+      <main class="auth-pane">
+        <div class="auth-card card">
+          <header class="card-head">
+            <h1 class="brand">JuriTech</h1>
+            <h2 class="card-title">Criar conta</h2>
+            <p class="card-sub">Preencha seus dados para começar</p>
+          </header>
+
+          <div class="grid-2">
+            <div>
+              <label for="reg-nome" class="input-label">Nome completo</label>
+              <input id="reg-nome" type="text" placeholder="Seu nome" />
+            </div>
+
+            <div>
+              <label for="reg-email" class="input-label">E-mail</label>
+              <input id="reg-email" type="email" placeholder="seu@email.com" autocomplete="username" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label for="reg-cpf" class="input-label">CPF</label>
+              <input id="reg-cpf" type="text" placeholder="000.000.000-00" inputmode="numeric" />
+            </div>
+
+            <div>
+              <label for="reg-celular" class="input-label">Celular</label>
+              <input id="reg-celular" type="tel" placeholder="(00) 90000-0000" inputmode="tel" />
+            </div>
+          </div>
+
+          <label for="reg-senha" class="input-label">Senha</label>
+          <div class="pw-field">
+            <input id="reg-senha" type="password" placeholder="Mínimo 6 caracteres" autocomplete="new-password" />
+            <button class="pw-toggle" type="button" data-target="reg-senha" aria-label="Mostrar/ocultar senha">👁</button>
+          </div>
+
+          <label for="reg-senha2" class="input-label">Confirmar senha</label>
+          <div class="pw-field">
+            <input id="reg-senha2" type="password" placeholder="Repita a senha" autocomplete="new-password" />
+            <button class="pw-toggle" type="button" data-target="reg-senha2" aria-label="Mostrar/ocultar senha">👁</button>
+          </div>
+
+          <button class="btn-main" id="reg-btn" type="button">Criar conta</button>
+
+          <div class="links">
+            <a href="./login.html">Voltar ao Login</a>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Tema -->
+    <script type="module">
+      import { Config } from "../js/core/core.js";
+      Config.applyTheme?.();
+    </script>
+
+    <!-- Lógica de cadastro (SEU arquivo) -->
+    <script type="module" src="../js/pages/cadastro.js"></script>
+    <script type="module" src="../js/core/logout.js"></script>
+
+    <!-- Toggle mostrar/ocultar senha (extra UX; não interfere no seu JS) -->
+    <script>
+      document.querySelectorAll('.pw-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-target');
+          const input = document.getElementById(id);
+          if (!input) return;
+          const isPwd = input.type === 'password';
+          input.type = isPwd ? 'text' : 'password';
+          btn.setAttribute('aria-label', isPwd ? 'Ocultar senha' : 'Mostrar senha');
+        });
+      });
+    </script>
+  </body>
+</html>

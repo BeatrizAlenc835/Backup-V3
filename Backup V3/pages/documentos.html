@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Documentos • JuriTech</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body class="documentos-page">
+    <div class="app-shell">
+      <!-- Topbar (igual às outras páginas) -->
+      <header class="topbar">
+        <div class="logo">JuriTech</div>
+
+        <nav class="menu">
+          <a href="./dashboard.html">Home</a>
+          <a href="./clientes.html">Clientes</a>
+          <a href="./casos.html">Casos</a>
+          <a class="active" href="./documentos.html">Documentos</a>
+          <a href="./suporte.html">Suporte</a>
+        </nav>
+
+        <div class="actions">
+          <input id="global-search" type="search" placeholder="Buscar no app..." />
+          <button id="logout-top" class="btn-ghost">Sair</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Cabeçalho -->
+        <section class="hero hero-compact">
+          <div class="hero-text">
+            <h1>Documentos</h1>
+            <p>Cadastre, anexe arquivo/URL e encontre rapidamente seus documentos.</p>
+          </div>
+        </section>
+
+        <!-- Cadastro / Edição -->
+        <section class="row">
+          <h2>Novo documento</h2>
+
+          <!-- Linha 1 -->
+          <div class="grid-3">
+            <input id="doc-titulo" placeholder="Título" />
+            <input id="doc-num" placeholder="Nº / Referência" />
+            <input id="doc-data" type="date" placeholder="Data" />
+          </div>
+
+          <!-- Linha 2 -->
+          <div class="grid-3">
+            <input id="doc-tipo" placeholder="Tipo (ex.: Procuração, Contrato)" />
+            <input id="doc-resp" placeholder="Responsável" />
+            <input id="doc-tags" placeholder="Tags (separe por vírgula)" />
+          </div>
+
+          <!-- Linha 3 -->
+          <div class="grid-3">
+            <input id="doc-url" type="url" placeholder="URL (http(s)://…)" />
+            <!-- Input de arquivo mantém o ID que seu JS usa -->
+            <label class="file-drop">
+              <input id="doc-file" type="file" />
+              <span class="file-drop-ui">
+                <strong>Selecione ou arraste</strong>
+                <small>Até ~1,5 MB (armazenamento local)</small>
+              </span>
+            </label>
+          </div>
+
+          <label for="doc-obs" class="input-label">Observações</label>
+          <textarea id="doc-obs" rows="3" placeholder="Notas, detalhes, links úteis…"></textarea>
+
+          <div class="row row-actions">
+            <button id="doc-btn" class="btn-main">Salvar documento</button>
+            <button id="doc-cancel" class="btn-sec" style="display:none">Cancelar edição</button>
+          </div>
+        </section>
+
+        <!-- Lista / Ações -->
+        <section class="row">
+          <div class="section-head">
+            <h2>Lista de documentos</h2>
+            <div class="toolbar">
+              <input id="doc-search" placeholder="🔍 Buscar documento..." />
+              <button id="doc-export" class="btn-small">Exportar CSV</button>
+            </div>
+          </div>
+
+          <div id="doc-table" class="table-container card-like"></div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span id="welcome"></span>
+      </footer>
+    </div>
+
+    <!-- Tema + Lógica -->
+    <script type="module">
+      import { Config } from "../js/core/core.js";
+      Config.applyTheme?.();
+    </script>
+    <script type="module" src="../js/pages/documentos.js"></script>
+    <script type="module" src="../js/core/logout.js"></script>
+  </body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Departamentos • JuriTech</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body class="departamentos-page">
+    <div class="app-shell">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="logo">JuriTech</div>
+
+        <nav class="menu">
+          <a href="./dashboard.html">Home</a>
+          <a href="./clientes.html">Clientes</a>
+          <a href="./casos.html">Casos</a>
+          <a href="./documentos.html">Documentos</a>
+          <a class="active" href="./departamentos.html">Departamentos</a>
+          <a href="./suporte.html">Suporte</a>
+        </nav>
+
+        <div class="actions">
+          <input id="global-search" type="search" placeholder="Buscar no app..." />
+          <button id="logout-top" class="btn-ghost">Sair</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Cabeçalho -->
+        <section class="hero hero-compact">
+          <div class="hero-text">
+            <h1>Departamentos</h1>
+            <p>Estruture a organização: crie, edite e gerencie os departamentos da equipe.</p>
+          </div>
+        </section>
+
+        <!-- Cadastro / Edição -->
+        <section class="row">
+          <h2>Cadastro rápido</h2>
+
+          <div class="grid-4">
+            <input id="dep-nome" placeholder="Nome do departamento" />
+            <input id="dep-resp" placeholder="Responsável" />
+            <input id="dep-email" type="email" placeholder="E-mail" />
+            <input id="dep-ramal" inputmode="numeric" placeholder="Ramal" />
+          </div>
+
+          <div class="row row-actions">
+            <button id="dep-btn" class="btn-main">Salvar</button>
+            <button id="dep-cancel" class="btn-sec" style="display:none">Cancelar edição</button>
+          </div>
+        </section>
+
+        <!-- Lista / Ações -->
+        <section class="row">
+          <div class="section-head">
+            <h2>Lista de departamentos</h2>
+            <div class="toolbar">
+              <input id="dep-search" placeholder="🔍 Buscar departamento..." />
+              <button id="dep-export" class="btn-small">Exportar CSV</button>
+            </div>
+          </div>
+
+          <div id="dep-table" class="table-container card-like"></div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span id="welcome"></span>
+      </footer>
+    </div>
+
+    <!-- Tema + Lógica -->
+    <script type="module">
+      import { Config } from "../js/core/core.js";
+      Config.applyTheme?.();
+    </script>
+    <script type="module" src="../js/pages/departamentos.js"></script>
+    <script type="module" src="../js/core/logout.js"></script>
+  </body>
+</html>

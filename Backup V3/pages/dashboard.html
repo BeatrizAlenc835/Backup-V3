@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Dashboard • JuriTech</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="logo">JuriTech</div>
+
+        <nav class="menu">
+          <a class="active" href="./dashboard.html">Home</a>
+          <a href="./clientes.html">Clientes</a>
+          <a href="./casos.html">Casos</a>
+          <a href="./documentos.html">Documentos</a>
+          <a href="./suporte.html">Suporte</a>
+        </nav>
+
+        <div class="actions">
+          <input id="global-search" type="search" placeholder="Buscar atalhos, recentes..." />
+          <button id="logout-top" class="btn-ghost">Sair</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="hero">
+          <div class="hero-text">
+            <h1>Organize seus processos com velocidade</h1>
+            <p>Atalhos rápidos para o que você mais usa, com visão geral do seu dia.</p>
+            <div class="hero-cta">
+              <a class="btn-main" href="./casos.html">Novo Caso</a>
+              <a class="btn-secondary" href="./documentos.html">Enviar Documento</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="row">
+          <h2>Atalhos</h2>
+          <div class="rail" id="shortcuts"></div>
+        </section>
+
+        <section class="row">
+          <h2>Recentes</h2>
+          <div class="rail" id="recentes"></div>
+        </section>
+
+        <section class="row">
+          <h2>Visão Geral</h2>
+          <div class="cards-grid" id="overview"></div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span id="welcome"></span>
+      </footer>
+    </div>
+
+    <!-- Tema + sua lógica -->
+    <script type="module">
+      import { Config } from "../js/core/core.js";
+      Config.applyTheme?.();
+    </script>
+    <script type="module" src="../js/pages/dashboard.js"></script>
+    <script type="module" src="../js/core/logout.js"></script>
+  </body>
+</html>

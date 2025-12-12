@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Suporte • JuriTech</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body class="suporte-page">
+    <div class="app-shell">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="logo">JuriTech</div>
+
+        <nav class="menu">
+          <a href="./dashboard.html">Home</a>
+          <a href="./clientes.html">Clientes</a>
+          <a href="./casos.html">Casos</a>
+          <a href="./documentos.html">Documentos</a>
+          <a href="./funcionarios.html">Funcionários</a>
+          <a class="active" href="./suporte.html">Suporte</a>
+          <a href="./permissoes.html">Permissões</a>
+        </nav>
+
+        <div class="actions">
+          <input id="global-search" type="search" placeholder="Buscar no app..." />
+          <button id="logout-top" class="btn-ghost">Sair</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Cabeçalho -->
+        <section class="hero hero-compact">
+          <div class="hero-text">
+            <h1>Suporte</h1>
+            <p>Abra chamados, acompanhe o status e converse pelo painel de comentários.</p>
+          </div>
+        </section>
+
+        <!-- Abertura/edição de chamado -->
+        <section class="row">
+          <h2>Abrir chamado</h2>
+
+          <div class="grid-3">
+            <input id="sup-titulo" placeholder="Título do chamado" />
+            <input id="sup-categoria" placeholder="Categoria (ex.: Sistema, Financeiro)" />
+            <select id="sup-prioridade">
+              <option value="">Prioridade</option>
+              <option>Alta</option>
+              <option>Média</option>
+              <option>Baixa</option>
+            </select>
+          </div>
+
+          <div class="grid-3">
+            <!-- pode digitar livremente; se quiser, associe um datalist com nomes do time -->
+            <input id="sup-atribuido" placeholder="Atribuir para (opcional)" />
+            <input id="sup-desc" placeholder="Descrição breve" />
+          </div>
+
+          <div class="row row-actions">
+            <button id="sup-btn" class="btn-main">Abrir Chamado</button>
+            <button id="sup-cancel" class="btn-sec" style="display:none">Cancelar edição</button>
+          </div>
+        </section>
+
+        <!-- Lista / ações -->
+        <section class="row">
+          <div class="section-head">
+            <h2>Lista de chamados</h2>
+            <div class="toolbar">
+              <input id="sup-search" placeholder="🔍 Buscar chamado..." />
+              <button id="sup-export" class="btn-small">Exportar CSV</button>
+            </div>
+          </div>
+
+          <div id="sup-table" class="table-container card-like">
+            <!-- suporte.js vai renderizar a tabela #tbl-sup aqui -->
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span id="welcome"></span>
+      </footer>
+
+      <!-- Drawer de Detalhes (controlado pelo suporte.js via style.display) -->
+      <section id="sup-detail" style="display:none">
+        <div class="detail-overlay"></div>
+        <aside class="detail-panel">
+          <header class="detail-head">
+            <h3>Detalhes do chamado</h3>
+            <div class="detail-actions">
+              <!-- Controles de admin (IDs exigidos pelo seu JS) -->
+              <select id="det-status" title="Status">
+                <option>Aberto</option>
+                <option>Em andamento</option>
+                <option>Resolvido</option>
+                <option>Fechado</option>
+              </select>
+              <input id="det-atribuido" placeholder="Atribuído a" />
+              <button id="det-save-admin" class="btn-small">Salvar</button>
+              <button id="det-close" class="btn-ghost">Fechar</button>
+            </div>
+          </header>
+
+          <!-- Dados do chamado (suporte.js injeta aqui) -->
+          <div id="detail-meta" class="detail-meta card-like" style="margin-bottom:10px"></div>
+
+          <!-- Comentários -->
+          <section class="detail-comments">
+            <h4>Comentários</h4>
+            <div id="comments-box" class="comments-box"></div>
+
+            <div class="comment-new">
+              <input id="com-input" placeholder="Escreva um comentário..." />
+              <button id="com-send" class="btn-main">Enviar</button>
+            </div>
+          </section>
+        </aside>
+      </section>
+    </div>
+
+    <!-- Tema + Lógica -->
+    <script type="module">
+      import { Config } from "../js/core/core.js";
+      Config.applyTheme?.();
+    </script>
+    <script type="module" src="../js/pages/suporte.js"></script>
+    <script type="module" src="../js/core/logout.js"></script>
+  </body>
+</html>

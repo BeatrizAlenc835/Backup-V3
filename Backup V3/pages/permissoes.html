@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Permissões • JuriTech</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body class="permissoes-page">
+    <div class="app-shell">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="logo">JuriTech</div>
+
+        <nav class="menu">
+          <a href="./dashboard.html">Home</a>
+          <a href="./clientes.html">Clientes</a>
+          <a href="./casos.html">Casos</a>
+          <a href="./documentos.html">Documentos</a>
+          <a href="./funcionarios.html">Funcionários</a>
+          <a href="./suporte.html">Suporte</a>
+          <a class="active" href="./permissoes.html">Permissões</a>
+        </nav>
+
+        <div class="actions">
+          <input id="global-search" type="search" placeholder="Buscar no app..." />
+          <button id="logout-top" class="btn-ghost">Sair</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Hero -->
+        <section class="hero hero-compact">
+          <div class="hero-text">
+            <h1>Permissões</h1>
+            <p>Defina o que cada usuário pode fazer no sistema. Use perfis prontos ou marque permissões individualmente.</p>
+          </div>
+        </section>
+
+        <!-- Aviso para não-admin (o JS mostra/oculta) -->
+        <section id="not-admin" class="row" style="display:none">
+          <div class="callout danger">
+            <strong>Somente administradores podem gerenciar permissões.</strong>
+            <p>Fale com o administrador para obter acesso.</p>
+          </div>
+        </section>
+
+        <!-- Área principal (o JS oculta esta .section se não for admin) -->
+        <section class="row section">
+          <h2>Gerenciar usuário</h2>
+
+          <!-- Seleção de usuário -->
+          <div class="perm-toolbar">
+            <label for="user-select" class="input-label">Usuário (e-mail)</label>
+            <select id="user-select">
+              <option value="">Selecione um usuário…</option>
+              <!-- O permissoes.js preenche a lista -->
+            </select>
+
+            <!-- Perfis rápidos que o permissoes.js reconhece -->
+            <div class="profiles">
+              <button class="chip-btn" data-profile="leitor"  type="button">Leitor</button>
+              <button class="chip-btn" data-profile="colab"   type="button">Colaborador</button>
+              <button class="chip-btn" data-profile="gestor"  type="button">Gestor</button>
+              <button class="chip-btn" data-profile="full"    type="button">Full</button>
+            </div>
+          </div>
+
+          <!-- Permissões (checkboxes com .perm e valores do PERMISSIONS do core) -->
+          <div class="perm-grid card-like">
+            <label class="perm-item">
+              <input class="perm" type="checkbox" value="Leitura" />
+              <span>Leitura</span>
+            </label>
+
+            <label class="perm-item">
+              <input class="perm" type="checkbox" value="Inclusão" />
+              <span>Inclusão</span>
+            </label>
+
+            <label class="perm-item">
+              <input class="perm" type="checkbox" value="Alteração" />
+              <span>Alteração</span>
+            </label>
+
+            <label class="perm-item">
+              <input class="perm" type="checkbox" value="Exclusão" />
+              <span>Exclusão</span>
+            </label>
+
+            <!-- Controle total possui ID específico que seu JS usa -->
+            <label class="perm-item full">
+              <input class="perm" id="perm-full" type="checkbox" value="Controle total" />
+              <span>Controle total</span>
+            </label>
+          </div>
+
+          <!-- Ações -->
+          <div class="perm-actions">
+            <button id="apply-btn" class="btn-main"  type="button">Aplicar</button>
+            <button id="clear-btn" class="btn-sec"   type="button">Remover permissões do usuário</button>
+          </div>
+        </section>
+
+        <!-- Tabela -->
+        <section class="row">
+          <h2>Mapa de permissões</h2>
+          <div id="perm-table" class="table-container card-like">
+            <!-- O permissoes.js renderiza a tabela aqui (id: tbl-perms) -->
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span id="welcome"></span>
+      </footer>
+    </div>
+
+    <!-- Tema + Lógica -->
+    <script type="module">
+      import { Config } from "../js/core/core.js";
+      Config.applyTheme?.();
+    </script>
+    <script type="module" src="../js/pages/permissoes.js"></script>
+    <script type="module" src="../js/core/logout.js"></script>
+  </body>
+</html>
